@@ -1,20 +1,23 @@
-import tkinter as tk
+import flet as ft
+
+def main(page: ft.Page):
+    page.title = "Счётчик нажатий"
+    page.vertical_alignment = ft.MainAxisAlignment.CENTER
+    page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
 
-window = tk.Tk()
-window.title("Счётчик нажатий")
-window.geometry("300x150")
+    count = 0  
 
-count = 0  
+    text_hello = ft.Text("Нажато: 0 раз", size=20)
 
-def on_click():
-    global count  
-    count += 1
-    text_hello.config(text=f"Нажато: {count} раз")
+    def on_click(e):
+        nonlocal count
+        count += 1
+        text_hello.value = f"Нажато: {count} раз"
+        page.update()
 
-text_hello = tk.Label(window, text="Нажато: 0 раз", font=("Georgia", 20))
-text_hello.pack(pady=30)
-button = tk.Button(window, text="Нажми меня!", font=("Arial", 14), command=on_click)
-button.pack()
+    button = ft.ElevatedButton("Нажми меня!", on_click=on_click)
 
-window.mainloop()
+    page.add(text_hello, button)
+
+ft.app(target=main)
